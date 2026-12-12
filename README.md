@@ -10,11 +10,8 @@ grow and shrink smoothly together with the window.
 ## How it works
 
 It hooks `Render::IElementRenderer::calculateUVForSurface`. While a window's size
-animation is running, the plugin remembers the window's last settled size and shows
-the content at that scale, stretched to the animated box (picom-style: content grows
-when you enlarge a window and shrinks when you make it smaller). Towards the end of
-the animation it eases back to 1:1, so there is no snap. Nothing changes when no
-animation is running, and the window open animation is left alone.
+animation is running, it resets the main surface UVs to the full buffer instead of
+the cropped region. Nothing changes when no animation is running.
 
 ## Requirements
 
